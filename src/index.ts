@@ -13,7 +13,7 @@ Blits.Launch(App, 'app', {
     },
     {
       family: 'raleway',
-      type: 'msdf',
+      type: 'web', // 'msdf' --> tive problemas com a renderização de caracteres específicos
       file: 'fonts/Raleway-ExtraBold.ttf',
     },
     {
@@ -21,5 +21,15 @@ Blits.Launch(App, 'app', {
       type: 'web',
       file: 'fonts/OpenSans-Medium.ttf',
     },
+    {
+      family: 'materialdesignoutlined',
+      type: 'web',
+      file: 'fonts/MaterialSymbolsOutlined.ttf'
+    },
+    {
+      family: 'materialdesignrounded',
+      type: 'web',
+      file: 'fonts/MaterialSymbolsRounded.ttf'
+    }
   ],
 })
