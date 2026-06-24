@@ -1,49 +1,39 @@
 import Blits from '@lightningjs/blits'
 
-import Loader from '../components/Loader'
 import Thumbnail from '../components/Thumbnail'
+import Topbar from '../components/Topbar'
 
 const colors = ['#f5f3ff', '#ede9fe', '#ddd6fe', '#c4b5fd', '#a78bfa']
 
 export default Blits.Component('Home', {
   components: {
-    Loader,
+    Topbar,
     Thumbnail
   },
   template: `
-    <Element w="1920" h="1080" color="#1e293b">
-      <Thumbnail />
+    <Element w="1920" h="1080" color="#1e293b" overflow="false">
+      <Element
+        w="1920"
+        h="1080"
+        alpha="0.3"
+        src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Diana_0.jpg"
+      />
+      <Topbar title="melissaTV" />
+      <Thumbnail :for="(thumb, index) in $thumbs" :x="$index * 286" :url="$thumb" />
     </Element>`,
   state() {
     return {
-      /**
-       * Y-position of the entire page contents
-       */
-      y: 0 as number,
-      /**
-       * X-position of the logo, used to create slide in transition
-       */
-      x: -1000 as number,
-      /**
-       * Rotation of the logo, used to create a spinning transition
-       */
-      rotation: 0 as number,
-      /**
-       * Scale of the logo, used to create a zoom-in / zoom-out transition
-       */
-      scale: 1 as number,
-      /**
-       * Alpha of the loader component, used to create a fade-in / fade-out transition
-       */
-      loaderAlpha: 0 as number,
-      /**
-       * Alpha of the text, used to create a fade-in transition
-       */
-      textAlpha: 0 as number,
-      /**
-       * Color passed into the loader component
-       */
-      color: '' as string,
+      thumbs: [
+        'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Diana_0.jpg',
+        'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Diana_1.jpg',
+        'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Diana_2.jpg',
+        'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Diana_3.jpg',
+        'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Diana_11.jpg',
+        'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Diana_12.jpg',
+        'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Diana_18.jpg',
+        'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Diana_14.jpg',
+        'https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Diana_15.jpg',
+      ],
     }
   },
   hooks: {
