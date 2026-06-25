@@ -14,7 +14,22 @@ Blits.Launch(App, 'app', {
     {
       family: 'raleway',
       type: 'web', // 'msdf' --> tive problemas com a renderização de caracteres específicos
-      file: 'fonts/Raleway-ExtraBold.ttf',
+      file: 'fonts/raleway/Raleway-ExtraBold.ttf',
+    },
+    {
+      family: 'raleway-thin',
+      type: 'msdf',
+      file: 'fonts/raleway/Raleway-Thin.ttf'
+    },
+    {
+      family: 'raleway-light',
+      type: 'web',
+      file: 'fonts/raleway/Raleway-Light.ttf'
+    },
+    {
+      family: 'raleway-medium',
+      type: 'web',
+      file: 'fonts/raleway/Raleway-Medium.ttf'
     },
     {
       family: 'opensans',

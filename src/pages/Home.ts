@@ -1,17 +1,17 @@
 import Blits from '@lightningjs/blits'
 
 import Thumbnail from '../components/Thumbnail'
-import Topbar from '../components/Topbar'
-import CharProfile from '../components/CharProfile'
+import Header from '../components/Header'
+import HeroBanner from '../components/HeroBanner'
 import Icon from '../components/Icon'
 
 const colors = ['#f5f3ff', '#ede9fe', '#ddd6fe', '#c4b5fd', '#a78bfa']
 
 export default Blits.Component('Home', {
   components: {
-    Topbar,
+    Header,
+    HeroBanner,
     Thumbnail,
-    CharProfile,
     Icon
   },
   template: `
@@ -23,8 +23,8 @@ export default Blits.Component('Home', {
         alpha="0.3"
         src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Diana_0.jpg"
       />
-      <Topbar />
-      <CharProfile
+      <Header ref="header" />
+      <HeroBanner
         name="Diana"
         description="Empunhando sua espada lunar crescente, Diana luta como uma guerreira dos
       Lunari, um credo quase extinto nas terras ao redor do Monte Targon. Vestida com uma armadura brilhante da cor da neve
@@ -55,39 +55,7 @@ export default Blits.Component('Home', {
   },
   hooks: {
     ready() {
-      this.rotateColors(200)
-
-      this.loaderAlpha = 1
-      this.x = 1920 / 2
-
-      this.$setTimeout(() => {
-        this.rotation = 720
-        this.scale = 1.5
-      }, 3000)
-
-      this.$setTimeout(() => {
-        this.scale = 1
-      }, 3000 + 300)
-
-      this.$setTimeout(() => {
-        this.y = -60
-        this.loaderAlpha = 0
-        this.scale = 1
-        this.textAlpha = 1
-      }, 6000)
-    },
-  },
-  methods: {
-    /**
-     * Method to rotate the colors of the loader
-     */
-    rotateColors(interval: number): void {
-      let i = 0
-      this.$setInterval(() => {
-        i++
-        if (i >= colors.length) i = 0
-        this.color = colors[i]
-      }, interval)
+      this.$select('header').$focus();
     },
   },
 })
